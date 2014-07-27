@@ -41,7 +41,7 @@ So this is the story of the memory issue that came into play. I didn't mean to d
 // somedev2 -  5/22/07 Temporary my ass
 ```
 
-So we are having a lot of improvements being worked on by Berkeley folks and collaborators - things will apparently get better soon.
+So we are having a lot of improvements being worked on by Berkeley folks and collaborators - things will apparently get better soon - expect a faster yet more memory-efficient convolution this fall.
 
 For me, the lesson learned when writing Caffe as a grad student is simplicity: **reduce my problem to one already solved**. It sometimes burns [\[5\]](http://www.reddit.com/r/Jokes/comments/27bgl8/a_math_joke/), but could always be improved later if necessary.
 
