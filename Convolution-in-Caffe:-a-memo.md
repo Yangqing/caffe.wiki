@@ -22,7 +22,7 @@ for w in 1..W
 end
 ```
 
-Optimizing such a complex nested for loop is, in any sense, non-trivial. If you have tried optimizing matrix multiplication, you know that there is a lot of tricks involved in it. In my third year of PhD I did it in Berkeley's CS267 (parallel computers) class, and we got the highest maximum performance [\[1\]](http://www.cs.berkeley.edu/~ballard/cs267.sp11/hw1/results/) among others after having two layers of caching, unrolled innermost computation, and SSE2 (AVX wasn't available on the cluster we used). Optimization of convolution could only be more complex.
+Optimizing such a complex nested for loop is non-trivial. If you have tried optimizing matrix multiplication, you know that there is a lot of tricks involved in it. In my third year of PhD I did it in Berkeley's CS267 (parallel computers) class, and we got the highest maximum performance [\[1\]](http://www.cs.berkeley.edu/~ballard/cs267.sp11/hw1/results/) among others after having two layers of caching, unrolled innermost computation, and SSE2 (AVX wasn't available on the cluster we used). Optimization of convolution could only be more complex.
 
 I have long admired Alex Krizhevsky's great optimization in cuda-convnet [\[2\]](http://code.google.com/p/cuda-convnet/). Unfortunately, I had to finish my thesis at the time, and I probably was not as GPU savvy as he is. But I still needed a fast convolution. Thus, I took a simpler approach: reduce the problem to a simpler one, where others have already optimized it really well.
 
