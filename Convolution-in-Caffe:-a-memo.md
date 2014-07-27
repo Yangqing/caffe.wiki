@@ -1,6 +1,6 @@
 In the last few months chatting with people about Caffe, a common comment I got was: "_Caffe's convolution has some memory issues_."
 
-While this is true in some sense, I am not sure whether it is truly an issue - rather, **it is a design choice by a graduate student (me) when writing the whole Caffe framework in just 2 months' budget, when he also has a thesis to write.** So I think a little explanation is in order.
+While this is true in some sense, I am not sure whether it is truly an issue - rather, **it is a design choice by a graduate student (me) when writing the whole Caffe framework in just 2 months' budget, when he also has a thesis to write.** It turns out to have its own pros (faster than any trivial implementation unless you optimize really seriously) and cons (large memory consumption). A more detailed explanation follows, if you are interested.
 
 First of all, convolution is, in some sense, quite hard to optimize. While the conventional definition of convolution in computer vision is usually just a single channel image convolved with a single filter (which is, actually, what Intel IPP's convolution means), in deep networks we often perform convolution with multiple input channels (the word is usually interchangeable with "depth") and multiple output channels.
 
