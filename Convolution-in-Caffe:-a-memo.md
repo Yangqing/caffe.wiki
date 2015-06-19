@@ -4,7 +4,7 @@ While this is true in some sense, I am not sure whether it is truly an issue - r
 
 First of all, convolution is, in some sense, quite hard to optimize. While the conventional definition of convolution in computer vision is usually just a single channel image convolved with a single filter (which is, actually, what Intel IPP's convolution means), in deep networks we often perform convolution with multiple input channels (the word is usually interchangeable with "depth") and multiple output channels.
 
-Loosely speaking, assume that we have a W*H image with depth D at each input location. For each location, we get a K*K patch, which could be considered as a K*K*D vector, and apply M filters to it. In pseudocode, this is (ignoring boundary conditions):
+Loosely speaking, assume that we have a W*H image with depth D at each input location. For each location, we get a K\*K patch, which could be considered as a K\*K\*D vector, and apply M filters to it. In pseudocode, this is (ignoring boundary conditions):
 
 ```
 for w in 1..W
@@ -13,7 +13,7 @@ for w in 1..W
       for y in 1..K
         for m in 1..M
           for d in 1..D
-            output(w, h, m) += input(w+x, h+y, d) * filter(m, x, y, d)
+            output(w, h, m) += input(w+x, h+y, d) \* filter(m, x, y, d)
           end
         end
       end
@@ -26,7 +26,7 @@ Optimizing such a complex nested for loop is non-trivial. If you have tried opti
 
 I have long admired Alex Krizhevsky's great optimization in cuda-convnet [\[2\]](http://code.google.com/p/cuda-convnet/). Unfortunately, I had to finish my thesis at the time, and I probably was not as GPU savvy as he is. But I still needed a fast convolution. Thus, I took a simpler approach: reduce the problem to a simpler one, where others have already optimized it really well.
 
-The trick is to just lay out all the local patches, and organize them to a (W*H, K*K*D) matrix. In Matlab, this is usually known as an im2col operation. After that, consider the filters being a (M, K*K*D) matrix too, the convolution naturally gets reduced to a matrix multiplication (Gemm in BLAS) problem. We have awesome BLAS libraries such as MKL, Atlas, and CuBLAS, with impressive performances. This applies to GPUs as well, although GPU memory is indeed more "precious" than its CPU sibling. However, with reasonably large models such as ImageNet, Caffe has been working pretty OK. It is even able to process videos with such models, thanks to the recent advances in GPU hardware.
+The trick is to just lay out all the local patches, and organize them to a (W\*H, K\*K\*D) matrix. In Matlab, this is usually known as an im2col operation. After that, consider the filters being a (M, K\*K\*D) matrix too, the convolution naturally gets reduced to a matrix multiplication (Gemm in BLAS) problem. We have awesome BLAS libraries such as MKL, Atlas, and CuBLAS, with impressive performances. This applies to GPUs as well, although GPU memory is indeed more "precious" than its CPU sibling. However, with reasonably large models such as ImageNet, Caffe has been working pretty OK. It is even able to process videos with such models, thanks to the recent advances in GPU hardware.
 
 An additional benefit is that, since BLAS is usually optimized for all platforms by the BLAS distributors (like Intel and Nvidia), we don't need to worry about optimization with specific platforms, and can sit back comfortably assuming that a reasonably fast speed can be achieved on almost all platforms that those BLAS libraries support.
 
