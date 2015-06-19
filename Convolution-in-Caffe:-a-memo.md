@@ -4,7 +4,7 @@ While this is true in some sense, I am not sure whether it is truly an issue - r
 
 First of all, convolution is, in some sense, quite hard to optimize. While the conventional definition of convolution in computer vision is usually just a single channel image convolved with a single filter (which is, actually, what Intel IPP's convolution means), in deep networks we often perform convolution with multiple input channels (the word is usually interchangeable with "depth") and multiple output channels.
 
-Loosely speaking, assume that we have a W*H image with depth D at each input location. For each location, we get a K\*K patch, which could be considered as a K\*K\*D vector, and apply M filters to it. In pseudocode, this is (ignoring boundary conditions):
+Loosely speaking, assume that we have a W\*H image with depth D at each input location. For each location, we get a K\*K patch, which could be considered as a K\*K\*D vector, and apply M filters to it. In pseudocode, this is (ignoring boundary conditions):
 
 ```
 for w in 1..W
