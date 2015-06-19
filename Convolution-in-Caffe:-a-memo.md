@@ -13,7 +13,7 @@ for w in 1..W
       for y in 1..K
         for m in 1..M
           for d in 1..D
-            output(w, h, m) += input(w+x, h+y, d) \* filter(m, x, y, d)
+            output(w, h, m) += input(w+x, h+y, d) * filter(m, x, y, d)
           end
         end
       end
